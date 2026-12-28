@@ -103,7 +103,7 @@ nav button b{display:none}#motionlink:before{display:none}
 <dialog aria-label="Dee 入口与头像动画特写" id="preview"><header>Dee in Motion.<button aria-label="关闭">×</button></header><div id="detail"></div></dialog>
 <script>
 const deck=document.querySelector('#deck'),sections=[...deck.querySelectorAll('section')],pages=[...document.querySelectorAll('#pages button')],full=document.getElementById('full'),preview=document.getElementById('preview'),overlay=document.querySelector('.overlay');
-const girl='assets/avatar.gif',gift='assets/gift.webp';
+const girl='assets/avatar.gif',wave='assets/avatar-wave.gif',gift='assets/gift.webp';
 function startRotation(){
 const control=document.querySelector('#profile .turn'),art=control.querySelector('img');
 const poses=[0,1,4,5,6,7,9,11,12,13,15,17,18,19,20,21];
@@ -152,17 +152,17 @@ startRotation();
 function at(el,x,y,w,h=w){
 Object.assign(el.style,{left:x/19.2+'%',top:y/10.8+'%',width:w/19.2+'%',height:h/10.8+'%'});overlay.appendChild(el);return el
 }
-function avatar(x,y,d,role=''){
+function avatar(x,y,d,role='',src=girl){
 let spot=at(document.createElement('span'),x,y,d);
 spot.className='dee '+role;
-let img=new Image();img.alt='';img.src=girl;spot.appendChild(img);
+let img=new Image();img.alt='';img.src=src;spot.appendChild(img);
 if(role==='tag'){
 spot.style.clipPath='polygon(0 0,82% 0,82% 30.56%,100% 30.56%,100% 100%,0 100%)';
 let s=at(document.createElement('span'),x+d*.81944,y,d*.36111,d*.30556);s.className='shine';
 }}
-avatar(309.5576,797.5576,32.2268,'tag');
-avatar(797,439,75.6,'tag');
-avatar(887,614,120,'hero');
+avatar(309.5576,797.5576,32.2268,'tag',wave);
+avatar(797,439,75.6,'tag',wave);
+avatar(887,614,120,'hero',wave);
 avatar(1411.2324,316.5344,29.21675);
 const g=at(new Image(),1663.6328,321.404,19.47783);g.alt='';g.src=gift;
 
